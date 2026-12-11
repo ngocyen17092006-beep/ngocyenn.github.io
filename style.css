@@ -1,0 +1,204 @@
+/* RESET CƠ BẢN */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Cormorant Garamond", serif; color: #f6e3c8; background: #7a0d14; overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== TRANG CHỦ ===== */
+.hero {
+  position: relative; height: 100vh; min-height: 640px; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at 50% 40%, #9a1420 0%, #7a0d14 50%, #5a0810 100%);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 224, 180, .09), transparent 48%),
+    radial-gradient(ellipse at center, transparent 42%, rgba(34, 3, 8, .28) 100%);
+}
+/* Thanh Topbar */
+.topbar {
+  position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 20px 8% 0 9%;
+}
+.logo { display: flex; flex-direction: column; align-items: center; }
+.logo-icon { font-size: 30px; margin-bottom: 2px; }
+.logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 2px;}
+.logo-row i { width: 34px; height: 1px; background: #f6e3c8; }
+.logo-row b { font-size: 26px; font-weight: 600; letter-spacing: 2px; line-height: 1.05; }
+
+.icons { display: flex; gap: 15px; margin-top: 10px; align-items: center;}
+.icon-btn {
+  width: 50px; height: 50px; display: grid; place-items: center;
+  border: none; border-radius: 50%;
+  background: rgba(90, 8, 16, .35); font-size: 20px; cursor: pointer;
+  color: #f6e3c8; transition: all 0.3s;
+}
+.icon-btn:hover { background: rgba(246, 227, 200, .2); transform: scale(1.05); }
+
+/* Nội dung giữa */
+.content {
+  position: relative; z-index: 10; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding-bottom: 15vh; transform: translateY(-4vh); size: 0.9rem; line-height: 1.5;
+}
+.divider { display: flex; align-items: center; gap: 22px; margin-bottom: 10px;}
+.divider span { width: 100px; height: 1px; background: #f6e3c8; }
+.divider b { font-size: 40px; }
+h1 { font-size: clamp(38px, 5.4vw, 72px); font-weight: 500; letter-spacing: 3px; margin: 0; }
+.slogan { font-family: "Great Vibes", cursive; font-size: clamp(26px, 3vw, 40px); margin: 10px 0 40px; color: #fcebd8; }
+.btn {
+  position: relative; padding: 16px 42px; background: #fbefdc; color: #7a0d14;
+  font-size: 20px; font-weight: 600; border-radius: 999px;
+  border: none; outline: none; transition: transform .3s, box-shadow .3s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.bow { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 28px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
+
+/* Ảnh trang trí */
+.decor { position: absolute; pointer-events: none; filter: drop-shadow(0 10px 16px rgba(0,0,0,.4)); }
+.tree { top: 0; left: -90px; height: 80vh; z-index: 1; }
+.flowers { top: -30px; right: -50px; width: 280px; z-index: 4; transform: rotate(90deg); }
+.holly { top: -10px; right: 150px; width: 200px; z-index: 5; transform: scaleY(-1); }
+.balls { top: -10px; right: 12%; width: 110px; z-index: 5; }
+.cake { bottom: 2vh; left: -20px; width: clamp(220px, 22vw, 320px); z-index: 6; }
+.gifts { bottom: 2vh; right: -20px; width: 20vw; max-width: 300px; z-index: 6; }
+.cocoa { bottom: 3vh; right: 22%; width: 12vw; max-width: 180px; z-index: 7; }
+.flk { position: absolute; font-size: 46px; color: #e8b9a0; opacity: .55; z-index: 2; }
+
+/* Sóng dưới đáy */
+.ground {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 28vh; z-index: 3;
+}
+
+/* Tuyết & Sao */
+.snow, .stars { position: absolute; inset: 0; pointer-events: none; z-index: 9; }
+.flake {
+  position: absolute; top: -10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #fffaf0 40%, rgba(255, 239, 213, .7) 100%);
+  opacity: var(--flake-opacity); filter: blur(var(--flake-blur));
+  box-shadow: 0 0 9px rgba(255, 248, 230, .78);
+  animation: snowfall var(--fall-duration) linear infinite;
+}
+@keyframes snowfall {
+  0% { transform: translate(0, -10px); }
+  50% { transform: translate(var(--drift), 50vh); }
+  100% { transform: translate(0, 105vh); opacity: .18; }
+}
+.star {
+  position: absolute; background: #fff1c9;
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  filter: drop-shadow(0 0 5px rgba(255, 247, 215, 1)) drop-shadow(0 0 12px rgba(255, 220, 135, .85)) drop-shadow(0 0 22px rgba(255, 196, 90, .45));
+  animation: twinkle var(--twinkle-duration) ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: calc(var(--star-opacity) * .5); transform: scale(.55) rotate(0); }
+  50% { opacity: var(--star-opacity); transform: scale(1.28) rotate(20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flake, .star { animation: none; }
+}
+
+/* ==========================================
+   CSS CHO TRÌNH PHÁT NHẠC (MUSIC PLAYER)
+   ========================================== */
+.music-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Bảng danh sách nhạc */
+.music-panel {
+  position: absolute;
+  top: 65px; /* Cách nút nhạc 15px */
+  right: 0;
+  width: 280px;
+  background-color: #fbf3e6; /* Màu kem */
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  padding: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  color: #7a0d14; /* Chữ đỏ */
+}
+
+/* Khi có class show-panel thì hiện ra */
+.music-panel.show-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Tiêu đề bài hát đang phát */
+.now-playing-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 10px;
+  font-family: "Cormorant Garamond", serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #b3122a;
+}
+
+/* Nút Play/Pause/Tới/Lùi */
+.music-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.music-controls button {
+  background: none; border: none; font-size: 18px; color: #7a0d14; cursor: pointer;
+  transition: 0.2s;
+}
+.music-controls button:hover { color: #b3122a; transform: scale(1.1); }
+.music-controls .main-play-btn { font-size: 24px; }
+
+/* Danh sách bài hát (Playlist) */
+.playlist {
+  list-style: none;
+  max-height: 150px;
+  overflow-y: auto;
+  padding-top: 10px;
+}
+/* Thanh cuộn cho playlist */
+.playlist::-webkit-scrollbar { width: 5px; }
+.playlist::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 5px; }
+
+.playlist li {
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.playlist li:hover {
+  background-color: rgba(212, 175, 55, 0.2);
+}
+/* Bài hát đang được chọn */
+.playlist li.active-song {
+  background-color: #7a0d14;
+  color: #fbf3e6;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .flowers, .holly, .cocoa, .flk { display: none; }
+  .tree { height: 50vh; left: -60px; }
+  .cake { width: 40vw; bottom: 5vh; }
+  .gifts { width: 30vw; }
+  .logo-row b { font-size: 20px; }
+  .content { padding-bottom: 25vh; }
+}
